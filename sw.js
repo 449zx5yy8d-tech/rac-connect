@@ -1,0 +1,1 @@
+self.addEventListener('install',e=>e.waitUntil(caches.open('rac-v1').then(c=>c.addAll(['./','./index.html','./icon.png','./icon192.png','./manifest.json']))));self.addEventListener('fetch',e=>{if(new URL(e.request.url).origin===location.origin)e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});
